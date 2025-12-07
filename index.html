@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love ✨</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+      overflow:hidden;
+      height:100vh;
+      background:#000;
+    }
+    .page{
+      width:100vw;height:100vh;
+      display:flex;flex-direction:column;
+      justify-content:center;align-items:center;
+      padding:2rem;text-align:center;
+      position:absolute;top:0;left:0;
+      opacity:0;transition:opacity .6s ease;
+    }
+    .page.active{opacity:1;z-index:10;}
+
+    .page1{background:linear-gradient(135deg,#ff6b9d 0%,#c44569 50%,#8e44ad 100%);}
+    .page2{background:linear-gradient(135deg,#f093fb 0%,#f5576c 50%,#ff6348 100%);}
+    .page3{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 50%,#43e97b 100%);}
+    .page4{background:linear-gradient(135deg,#ffeaa7 0%,#fdcb6e 50%,#fd79a8 100%);}
+    .page5{background:linear-gradient(135deg,#a29bfe 0%,#6c5ce7 50%,#00b894 100%);}
+    .page6{background:linear-gradient(135deg,#ff9a9e 0%,#fecfef 50%,#ffecd2 100%);}
+    .page7{background:linear-gradient(135deg,#a8edea 0%,#fed6e3 50%,#a6c1ee 100%);}
+    .page8{background:linear-gradient(135deg,#fbc2eb 0%,#a6c1ee 50%,#ffecd2 100%);}
+    .page9{background:linear-gradient(135deg,#ff6b6b 0%,#feca57 25%,#48dbfb 50%,#1abc9c 75%,#ee5a6f 100%);}
+    .page10{background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);}
+    .page11{background:linear-gradient(135deg,#fa709a 0%,#fee140 50%,#30cfd0 100%);}
+    .page12{background:linear-gradient(135deg,#667eea 0%,#764ba2 20%,#f093fb 40%,#4facfe 60%,#00f2fe 80%,#43e97b 100%);}
+
+    h1{
+      font-size:clamp(2.5rem,10vw,5rem);
+      font-weight:700;color:#fff;margin-bottom:1rem;
+      letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.3);
+    }
+    .subtitle{
+      font-size:clamp(1.1rem,4vw,1.6rem);
+      color:rgba(255,255,255,.95);
+      font-weight:400;line-height:1.6;
+      max-width:700px;margin:0 auto;
+    }
+    .emoji{
+      font-size:clamp(4rem,15vw,8rem);
+      margin-bottom:2rem;
+      animation:bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-20px);}
+    }
+
+    .photo-frame{
+      width:90%;max-width:500px;aspect-ratio:4/3;
+      border-radius:24px;overflow:hidden;
+      box-shadow:0 25px 50px rgba(0,0,0,.3);
+      margin:2rem auto;background:#fff;padding:1rem;
+    }
+    .photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:16px;}
+
+    .game-container{max-width:600px;width:90%;}
+    .question{
+      font-size:clamp(1.5rem,5vw,2.5rem);
+      color:#fff;font-weight:600;margin-bottom:3rem;
+      text-shadow:0 2px 20px rgba(0,0,0,.2);
+    }
+    .button-container{
+      display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+    }
+    .game-btn{
+      background:#fff;color:#333;border:none;
+      padding:1.2rem 3rem;font-size:clamp(1.1rem,4vw,1.4rem);
+      font-weight:700;border-radius:50px;cursor:pointer;
+      transition:all .3s ease;
+      box-shadow:0 8px 25px rgba(0,0,0,.2);
+      min-width:120px;
+    }
+    .game-btn.yes{background:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);color:#fff;}
+    .game-btn.no{background:linear-gradient(135deg,#eb3349 0%,#f45c43 100%);color:#fff;}
+
+    /* Navigation buttons */
+    .navigation{
+      position:fixed;
+      right:1.5rem;
+      bottom:2rem;
+      display:flex;
+      flex-direction:column;
+      gap:0.6rem;
+      z-index:100;
+    }
+    .nav-btn{
+      border:none;
+      border-radius:999px;
+      padding:0.7rem 1.3rem;
+      font-size:0.9rem;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 25px rgba(0,0,0,.25);
+      color:#fff;
+      min-width:110px;
+    }
+    .nav-forward{background:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);}
+    .nav-back{background:linear-gradient(135deg,#eb3349 0%,#f45c43 100%);}
+    .nav-btn:hover{transform:translateY(-2px);}
+
+    .page-indicator{
+      position:fixed;top:2rem;right:2rem;
+      background:rgba(255,255,255,.3);
+      padding:.5rem 1rem;border-radius:20px;
+      color:#fff;font-weight:600;z-index:100;
+    }
+
+    .music-toggle{
+      position:fixed;
+      top:1rem;left:1rem;
+      background:rgba(255,255,255,.3);
+      border:2px solid rgba(255,255,255,.6);
+      padding:.5rem 1rem;border-radius:999px;
+      font-size:.9rem;color:#fff;
+      cursor:pointer;z-index:110;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="romantic.mp3" loop></audio>
+  <button class="music-toggle" onclick="toggleMusic()">🎵 Music</button>
+
+  <!-- PAGES BELOW -->
+  <div class="page page1 active" data-page="1">
+    <div class="emoji">🎉</div>
+    <h1>Happy Birthday, My Love</h1>
+    <p class="subtitle">Today is officially “annoy-you-with-love” day. And you’re the only target. 💕</p>
+  </div>
+
+  <div class="page page2" data-page="2">
+    <div class="emoji">💖</div>
+    <h1>You’re My Favourite Human</h1>
+    <p class="subtitle">Your smile is my weakness and your voice is my peace.</p>
+  </div>
+
+  <div class="page page3" data-page="3">
+    <div class="game-container">
+      <div class="question">Do you know how obsessed I am with you? 😼💕</div>
+      <div class="button-container">
+        <button class="game-btn yes" onclick="nextPage()">Obviously 😏</button>
+        <button class="game-btn no" onclick="showCryingPopup(1)">Umm… not really 🤔</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page4" data-page="4">
+    <div class="emoji">🌟</div>
+    <h1>You Make Me Better</h1>
+    <p class="subtitle">You make me calmer, softer and more stupid in love. 🏡</p>
+  </div>
+
+  <div class="page page5" data-page="5">
+    <div class="game-container">
+      <div class="question">So… you're stuck with me forever, right? 💍😌</div>
+      <div class="button-container">
+        <button class="game-btn yes" onclick="nextPage()">Forever 💘</button>
+        <button class="game-btn no" onclick="showCryingPopup(2)">Let me think… 😅</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page6" data-page="6">
+    <div class="emoji">🌈</div>
+    <h1>My Future = You</h1>
+    <p class="subtitle">Trips, late nights, cuddles, kisses — I want it all with you.</p>
+  </div>
+
+  <div class="page page7" data-page="7">
+    <div class="game-container">
+      <div class="question">Do I make you happy, or should I bite you more? 😼💋</div>
+      <div class="button-container">
+        <button class="game-btn yes" onclick="nextPage()">You do 😍</button>
+        <button class="game-btn no" onclick="showCryingPopup(3)">Maybe bite more 😬</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page8" data-page="8">
+    <h1>Us. My Favourite Picture. 📸</h1>
+    <div class="photo-frame">
+      <img src="photo.jpg" alt="Us together">
+    </div>
+    <p class="subtitle">I could stare at this and still miss you. 💕</p>
+  </div>
+
+  <div class="page page9" data-page="9">
+    <div class="game-container">
+      <div class="question">What am I to you: boyfriend or national treasure? 😎</div>
+      <div class="button-container">
+        <button class="game-btn yes" onclick="nextPage()">National treasure 💯</button>
+        <button class="game-btn no" onclick="showCryingPopup(4)">Top 10 maybe 😂</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page10" data-page="10">
+    <div class="emoji">✨</div>
+    <h1>Our Story So Far</h1>
+    <p class="subtitle">From randomness to “I can’t live without you.” Our movie is crazy. 🎬❤️</p>
+  </div>
+
+  <div class="page page11" data-page="11">
+    <div class="game-container">
+      <div class="question">After this, can I get birthday cuddles? 🥺🎁</div>
+      <div class="button-container">
+        <button class="game-btn yes" onclick="nextPage()">Cuddles 🤍</button>
+        <button class="game-btn no" onclick="showCryingPopup(5)">Pending 😴</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page12" data-page="12">
+    <div class="emoji">❤️</div>
+    <h1>Happy Birthday, My Person</h1>
+    <p class="subtitle">I'm not letting you go. Ever. 💘</p>
+  </div>
+
+  <!-- Popup -->
+  <div class="crying-popup" id="cryingPopup">
+    <h2 id="popupTitle">Oh no!</h2>
+    <p id="popupMessage">Are you sure?</p>
+    <button class="popup-btn" onclick="hideCryingPopup()">Okay fine 😚</button>
+  </div>
+
+  <!-- Navigation -->
+  <div class="page-indicator"><span id="currentPage">1</span> / 12</div>
+
+  <div class="navigation">
+    <button class="nav-btn nav-forward" onclick="nextPage()">Go Forward ⬆</button>
+    <button class="nav-btn nav-back" onclick="prevPage()">Come Previous ⬇</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 12;
+
+    /* MCQ pages */
+    const questionPages = [3, 5, 7, 9, 11];
+
+    /* crying messages */
+    const cryingMessages = {
+      1:{title:'EXCUSE ME?!',message:'You don’t know how obsessed I am? 🥺💔'},
+      2:{title:'“Let me think”?',message:'No thinking. Only yes. 🥺❤️'},
+      3:{title:'Bite more?',message:'Okay but don’t cry later 😼💕'},
+      4:{title:'Top 10?!',message:'I’m trying to be #1 😭👑'},
+      5:{title:'Too tired?',message:'Fine, sleep in my arms 😭✨'}
+    };
+
+    function showCryingPopup(num){
+      const p = cryingMessages[num];
+      document.getElementById('popupTitle').textContent = p.title;
+      document.getElementById('popupMessage').textContent = p.message;
+      document.getElementById('cryingPopup').classList.add('show');
+    }
+    function hideCryingPopup(){
+      document.getElementById('cryingPopup').classList.remove('show');
+    }
+
+    /* Update page + hide nav on MCQ */
+    function showPage(num){
+      if(num<1||num>totalPages)return;
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelector(`.page[data-page="${num}"]`).classList.add('active');
+
+      currentPage = num;
+      document.getElementById('currentPage').textContent = num;
+
+      const nav = document.querySelector('.navigation');
+      if(questionPages.includes(num)){
+        nav.style.display = "none";
+      } else {
+        nav.style.display = "flex";
+      }
+    }
+
+    const music = document.getElementById('bgMusic');
+    let musicStarted = false;
+
+    function nextPage(){
+      if(!musicStarted){
+        music.play().catch(()=>{});
+        musicStarted = true;
+      }
+      if(currentPage<totalPages){
+        showPage(currentPage+1);
+      }
+    }
+
+    function prevPage(){
+      if(currentPage>1){
+        showPage(currentPage-1);
+      }
+    }
+
+    function toggleMusic(){
+      if(music.paused){
+        music.play().catch(()=>{});
+      }else{
+        music.pause();
+      }
+    }
+
+    /* Keyboard */
+    document.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight')nextPage();
+      if(e.key==='ArrowLeft')prevPage();
+    });
+
+    /* Swipe */
+    let startX=0;
+    document.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;});
+    document.addEventListener('touchend',e=>{
+      let endX=e.changedTouches[0].clientX;
+      if(endX<startX-50)nextPage();
+      if(endX>startX+50)prevPage();
+    });
+
+    showPage(1);
+  </script>
+</body>
+</html>
